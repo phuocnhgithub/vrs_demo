@@ -13,6 +13,11 @@ class VrsCameraStream : public vrs::Recordable {
  public:
   explicit VrsCameraStream(const ImageConfig& config);
 
+  VrsCameraStream(const VrsCameraStream&) = delete;
+  VrsCameraStream& operator=(const VrsCameraStream&) = delete;
+  VrsCameraStream(VrsCameraStream&&) = delete;
+  VrsCameraStream& operator=(VrsCameraStream&&) = delete;
+
   const vrs::Record* createConfigurationRecord() override;
   const vrs::Record* createStateRecord() override;
 

@@ -20,6 +20,11 @@ class CameraDevice {
   explicit CameraDevice(std::shared_ptr<libcamera::Camera> camera);
   ~CameraDevice();
 
+  CameraDevice(const CameraDevice&) = delete;
+  CameraDevice& operator=(const CameraDevice&) = delete;
+  CameraDevice(CameraDevice&&) = delete;
+  CameraDevice& operator=(CameraDevice&&) = delete;
+
   // Configuration Phase
   int addStream(const ImageConfig& config);
   const libcamera::Stream* getStream(int index) const;

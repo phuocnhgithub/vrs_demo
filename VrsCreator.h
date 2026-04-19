@@ -17,6 +17,11 @@ class VrsCreator {
  public:
   static std::unique_ptr<VrsCreator> create(const std::string& vrsfilename);
 
+  VrsCreator(const VrsCreator&) = delete;
+  VrsCreator& operator=(const VrsCreator&) = delete;
+  VrsCreator(VrsCreator&&) = delete;
+  VrsCreator& operator=(VrsCreator&&) = delete;
+
   void start();
   void stop();
 

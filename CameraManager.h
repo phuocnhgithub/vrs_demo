@@ -25,7 +25,9 @@ class CameraManager {
   void stop();
 
   CameraManager(const CameraManager&) = delete;
-  void operator=(const CameraManager&) = delete;
+  CameraManager& operator=(const CameraManager&) = delete;
+  CameraManager(CameraManager&&) = delete;
+  CameraManager& operator=(CameraManager&&) = delete;
 
  private:
   std::shared_ptr<CameraDevice> getDevice(const std::string& cameraID);
